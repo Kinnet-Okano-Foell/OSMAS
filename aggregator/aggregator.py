@@ -21,7 +21,6 @@ NTFY_STATUS_URL = "http://localhost:2586/osmas-status"
 
 # Subscribe with a wildcard so adding Node 1 later requires no code change
 SUBSCRIBE_TOPIC = "OSMAS/+/PIR"
-ALERT_TOPIC = "OSMAS/AlertPanel/Trigger"
 
 # Explicitly set to Pacific Time
 pacific_tz = pytz.timezone("US/Pacific")
@@ -87,10 +86,8 @@ def on_message(client, userdata, msg):
 	log_event(node, msg.topic, payload)
 
 	urgency = get_alert_urgency(node)
-	alert_payload = f"{node}: {urgency}"
-	client.publish(ALERT_TOPIC, alert_payload)
 	send_push_notification(node, urgency)
-	print(f"[{timestamp}] Published alert: {alert_payload}")
+	print(f"[{timestamp}] Sent alert for {node} ({urgency} urgency)")
 
 
 
