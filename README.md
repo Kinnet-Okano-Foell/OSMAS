@@ -133,7 +133,7 @@ sqlite3 aggregator/osmas_events.db "SELECT * FROM events ORDER BY id DESC LIMIT 
 
 ## Questions?
 
-Email: kinnet.okanofoell@gmail.com
+Email: kinnet.okanofoell@gmail.com<br>
 LinkedIn: [linkedin.com/kinnet-okano-foell](https://www.linkedin.com/in/kinnet-okano-foell)
 
 ## Acknowledgements
